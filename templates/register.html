@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Create account · STOCKFLOW{% endblock %}{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height:75vh">
+ <div class="col-md-6 col-lg-5">
+  <div class="text-center mb-4"><div class="display-6 fw-bold">S<span class="text-primary">F</span> STOCKFLOW</div><div class="muted">A smarter way to keep every item in view.</div></div>
+  <div class="card p-4"><h4 class="fw-bold">Create your account</h4><p class="muted small">Register as a warehouse team member.</p>
+   <form method="post">
+    <label class="form-label">Full name</label><input class="form-control mb-3" name="name" required maxlength="100" autocomplete="name" placeholder="Your name">
+    <label class="form-label">Work email</label><input class="form-control mb-3" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@company.com">
+    <label class="form-label">Password</label><input class="form-control mb-3" name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters">
+    <label class="form-label">Confirm password</label><input class="form-control mb-4" name="confirm_password" type="password" minlength="8" required autocomplete="new-password" placeholder="Re-enter your password">
+    <button class="btn btn-primary w-100 py-2">Create staff account <i class="bi bi-arrow-right ms-1"></i></button>
+   </form>
+   <div class="small muted text-center mt-3">Already registered? <a href="{{url_for('login')}}">Sign in</a></div>
+  </div>
+  <div class="small muted text-center mt-3">New registrations receive staff access. A manager assigns warehouse locations and manages elevated permissions.</div>
+ </div>
+</div>{% endblock %}

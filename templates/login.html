@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Sign in · STOCKFLOW{% endblock %}{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height:75vh">
+ <div class="col-md-6 col-lg-4">
+  <div class="text-center mb-4"><div class="display-6 fw-bold">S<span class="text-primary">F</span> STOCKFLOW</div><div class="muted">Inventory clarity, in real time.</div></div>
+  <div class="card p-4"><h4 class="fw-bold">Welcome back</h4><p class="muted small">Sign in to your inventory workspace.</p>
+   <form method="post">
+    <label class="form-label">Email address</label><input class="form-control mb-3" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+    <label class="form-label">Password</label><input class="form-control mb-4" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+    <button class="btn btn-primary w-100 py-2">Sign in <i class="bi bi-arrow-right ms-1"></i></button>
+   </form>
+   <div class="text-center small mt-3">New to STOCKFLOW? <a href="{{url_for('register')}}">Create a staff account</a></div>
+  </div>
+  <div class="small muted mt-3 text-center">For evaluation, use the demo accounts listed in README.md.</div>
+ </div>
+</div>{% endblock %}
