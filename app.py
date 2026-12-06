@@ -495,8 +495,29 @@ def export_stock():
 def health(): return {"status":"ok","app":"STOCKFLOW"}
 
 # Ensure database tables exist when the application starts on Render
+
+# Ensure database tables and Manager account exist on Render
 with app.app_context():
     db.create_all()
+
+    manager_email = os.getenv("MANAGER_EMAIL", "").strip().lower()
+    manager_password = os.getenv("MANAGER_PASSWORD", "")
+
+    if manager_email and manager_password:
+        manager = User.query.filter_by(email=manager_email).first()
+
+        if manager is None:
+            manager = User(
+                name="Demo Manager",
+                email=manager_email,
+                role="manager"
+            )
+            db.session.add(manager)
+
+        manager.role = "manager"
+        manager.set_password(manager_password)
+        db.session.commit()
+
 
 @app.cli.command("init-db")
 def init_db():
