@@ -494,6 +494,10 @@ def export_stock():
 @app.route("/health")
 def health(): return {"status":"ok","app":"STOCKFLOW"}
 
+# Ensure database tables exist when the application starts on Render
+with app.app_context():
+    db.create_all()
+
 @app.cli.command("init-db")
 def init_db():
     db.create_all()
